@@ -21,9 +21,11 @@ Many production hosts (especially overseas or air-gapped ones) cannot reach Dock
 | `docker-ubuntu-2204-v1` | Docker Engine offline bundle (self-contained deb set, system dependencies included) | Ubuntu 22.04 LTS, x86_64 |
 | `docker-ubuntu-2404-v1` | Docker Engine offline bundle (self-contained deb set, system dependencies included) | Ubuntu 24.04 LTS, x86_64 |
 | `compose-v5.1.3` | Docker Compose standalone static binary | linux x86_64 |
-| `images-el7-v1` | Common container image tarballs (mysql / nginx / openresty / temurin-8-jre / coturn / redis, one file per image) | linux amd64 (distribution independent) |
+| `images-el7-v1` | Common container image tarballs (mysql, nginx 1.30.7 and 1.31.9, openresty, temurin-8-jre, coturn, redis, seaweedfs - one file per image) | linux amd64 (distribution independent) |
 
 Each release note states the purpose, the sha256, and how to use the asset.
+
+The nginx tarballs cover both maintained branches: `nginx-1.30.7.tar` (stable) and `nginx-1.31.9.tar` (mainline), both published after the November 2026 security fixes. `nginx-1.26.2.tar` is an older build kept only for rollback.
 
 Note: `docker-el9-v1` (older) is a **full closure** built on CentOS Stream 9 that includes base packages such as systemd and glibc; installing it on Rocky / Alma / RHEL 9.4 is rejected by dnf as replacing protected packages. **Use `docker-el9-v2` instead.**
 
